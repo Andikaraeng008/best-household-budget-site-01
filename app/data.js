@@ -91,5 +91,27 @@ export const GOALS = [
 ];
 
 export const MONTHLY_TIP =
-  "Groceries are 94% of their $880 budget with a week left — the two Costco runs ($212.60 + $168.30) " +
-  "did most of it. One more big shop would tip the category over; a $60 H-E-B top-up instead keeps November on plan.";
+  "Groceries are 94% of their $880 budget with five days left. The two Costco runs ($212.60 + $168.30) " +
+  "did most of it. One more big shop would tip the category over, so a $45 H-E-B top-up instead keeps November on plan.";
+
+// October 2026 actuals, same categories, for the November vs October comparison.
+// Income was $7,000 in October too; the site computes every total and difference.
+export const OCTOBER = [
+  { category: "Housing", spent: 1450.00 },
+  { category: "Groceries", spent: 812.45 },
+  { category: "Dining Out", spent: 244.10 },
+  { category: "Transport", spent: 301.20 },
+  { category: "Utilities", spent: 268.90 },
+  { category: "Entertainment", spent: 164.00 },
+  { category: "Health", spent: 198.75 },
+  { category: "Kids & School", spent: 226.40 },
+  { category: "Clothing", spent: 143.00 },
+  { category: "Home & Garden", spent: 96.30 },
+  { category: "Subscriptions", spent: 48.97 },
+  { category: "Personal", spent: 71.20 },
+];
+
+// The 50/30/20 split: which categories count as needs and which as wants.
+// Savings is whatever income is left after spending, computed live.
+export const NEEDS = ["Housing", "Groceries", "Transport", "Utilities", "Health", "Kids & School", "Clothing"];
+export const WANTS = ["Dining Out", "Entertainment", "Home & Garden", "Subscriptions", "Personal"];

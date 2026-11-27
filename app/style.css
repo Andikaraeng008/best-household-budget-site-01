@@ -55,7 +55,7 @@ main.wrap { padding-top: 26px; padding-bottom: 34px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 18px 20px; }
 .card h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.card h2 .more { font-size: 14px; font-weight: 600; }
+.card h2 .more { font-size: 14px; font-weight: 600; white-space: nowrap; }
 .stat-label { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
 .stat-value { font-size: 32px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0; }
 .stat-sub { font-size: 14px; color: var(--muted); }

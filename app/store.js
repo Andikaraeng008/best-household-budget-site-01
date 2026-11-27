@@ -1,7 +1,7 @@
 // Household state: the seed books from data.js, plus the family's own edits.
 // Edits live in localStorage under one key, so a refresh keeps them; the seed
 // data itself is never overwritten and Reset restores it exactly.
-import { BILLS, CATEGORIES, GOALS, HOUSEHOLD, TRANSACTIONS } from "./data.js";
+import { BILLS, CATEGORIES, GOALS, HOUSEHOLD, NEEDS, OCTOBER, TRANSACTIONS, WANTS } from "./data.js";
 
 const STORAGE_KEY = "hearth-ledger-nov-2026-v1";
 
@@ -85,6 +85,46 @@ export function unpaidBills() {
 
 export function billsDueTotal() {
   return unpaidBills().reduce((sum, b) => sum + b.amount, 0);
+}
+
+// Spending per week of November, from the ledger's own dates. Week 4 runs to
+// the end of the month; only 22-24 Nov have spending so far.
+export function weeklySpending() {
+  const weeks = [
+    { label: "Week 1 · 1-7 Nov", from: "2026-11-01", to: "2026-11-07", color: "#1d5c47" },
+    { label: "Week 2 · 8-14 Nov", from: "2026-11-08", to: "2026-11-14", color: "#2563eb" },
+    { label: "Week 3 · 15-21 Nov", from: "2026-11-15", to: "2026-11-21", color: "#b45309" },
+    { label: "Week 4 · 22-30 Nov", from: "2026-11-22", to: "2026-11-30", color: "#7c3aed" },
+  ];
+  return weeks.map((w) => ({
+    ...w,
+    value: state.transactions
+      .filter((t) => t.date >= w.from && t.date <= w.to)
+      .reduce((sum, t) => sum + t.amount, 0),
+  }));
+}
+
+// The 50/30/20 split: needs and wants from the ledger, savings as income left.
+export function needsWantsSavings() {
+  const spent = spentByCategory();
+  const needs = NEEDS.reduce((sum, name) => sum + (spent.get(name) ?? 0), 0);
+  const wants = WANTS.reduce((sum, name) => sum + (spent.get(name) ?? 0), 0);
+  const income = totalIncome();
+  return [
+    { name: "Needs", value: needs, rule: 50, color: "#1d5c47", aboveIsBad: true },
+    { name: "Wants", value: wants, rule: 30, color: "#b45309", aboveIsBad: true },
+    { name: "Savings", value: income - needs - wants, rule: 20, color: "#2563eb", aboveIsBad: false },
+  ];
+}
+
+// November vs October, one row per category; totals and differences computed here.
+export function octoberComparison() {
+  const spent = spentByCategory();
+  return CATEGORIES.map((c) => {
+    const oct = OCTOBER.find((o) => o.category === c.name)?.spent ?? 0;
+    const nov = spent.get(c.name) ?? 0;
+    return { name: c.name, color: c.color, oct, nov, diff: nov - oct };
+  });
 }
 
 // --- Edits ---

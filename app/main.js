@@ -1,16 +1,18 @@
-// Entry point: a tiny hash router. #/dashboard, #/transactions, #/budgets and
-// #/bills each render their view into #view and highlight their nav link.
-// No framework, no network — the views import the store and draw themselves.
+// Entry point: a tiny hash router. #/dashboard, #/transactions, #/budgets,
+// #/bills and #/insights each render their view into #view and highlight
+// their nav link. No framework, no network — the views import the store and draw themselves.
 import { renderDashboard } from "./views-dashboard.js";
 import { renderTransactions, resetTransactionFilters } from "./views-transactions.js";
 import { renderBudgets } from "./views-budgets.js";
 import { renderBills } from "./views-bills.js";
+import { renderInsights } from "./views-insights.js";
 
 const ROUTES = {
   dashboard: renderDashboard,
   transactions: renderTransactions,
   budgets: renderBudgets,
   bills: renderBills,
+  insights: renderInsights,
 };
 
 const view = document.getElementById("view");

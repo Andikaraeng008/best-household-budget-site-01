@@ -62,7 +62,6 @@ export function renderDashboard(view) {
       <div class="card">
         <h2>Spending by category <a class="more" href="#/budgets">All budgets →</a></h2>
         <canvas class="chart" id="chart-bars" aria-label="Bar chart of spending by category"></canvas>
-        <div class="legend">${rows.slice(0, 8).map((r) => `<span><span class="cat-dot" style="background:${r.color}"></span>${r.name}</span>`).join("")}</div>
       </div>
       <div class="card">
         <h2>Where the money went</h2>
